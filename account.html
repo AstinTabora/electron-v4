@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Your account – Electron V4</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <nav class="bar" aria-label="Main"><a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"> Electron V4</a></nav>
+</header>
+<main class="wrap account">
+  <div class="title-block">
+    <h1 class="title" id="title">Your account</h1>
+    <p class="subtitle" id="text" role="status">Open this page from the link in your email.</p>
+  </div>
+  <form class="form-card" id="form" hidden>
+    <div class="form-body">
+      <label for="password">New password</label>
+      <input id="password" type="password" minlength="8" required autocomplete="new-password" aria-describedby="error">
+      <p id="error" class="err" role="alert" hidden></p>
+    </div>
+    <div class="form-foot"><button class="ui-btn">Save password</button></div>
+  </form>
+</main>
+<script>
+  // Supabase's email links land here with the result after the "#": type=recovery or signup, or an error.
+  const SUPABASE_URL = 'https://gphcejuwqfskrhrqopkc.supabase.co', SUPABASE_KEY = 'sb_publishable_Pk7Mpa933GFFCdiAQ6BhsQ_rrkD5H-H'
+  const $ = (id) => document.getElementById(id)
+  const say = (title, text) => { $('title').textContent = title; $('text').textContent = text }
+  const link = new URLSearchParams(location.hash.slice(1))
+  const token = link.get('access_token')
+  history.replaceState(null, '', location.pathname) // keep the token out of the address bar and history
+
+  if (link.get('error')) say('That link didn’t work', 'It may have expired or been used already. Ask for a new one in the app.')
+  else if (token && link.get('type') === 'recovery') {
+    say('Choose a new password', 'Use at least 8 characters.')
+    $('form').hidden = false
+  } else if (token) say('Email confirmed', 'Go back to Electron V4 and sign in.')
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const button = e.target.querySelector('button')
+    button.disabled = true
+    $('error').hidden = true
+    $('password').removeAttribute('aria-invalid')
+    let problem = 'Couldn’t reach the server. Check your connection and try again.'
+    try {
+      const r = await fetch(SUPABASE_URL + '/auth/v1/user', {
+        method: 'PUT',
+        headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+        body: JSON.stringify({ password: $('password').value })
+      })
+      if (r.ok) {
+        $('form').hidden = true
+        return say('Password changed', 'Go back to Electron V4 and sign in with it.')
+      }
+      const body = await r.json().catch(() => ({}))
+      problem = r.status === 401 || r.status === 403 ? 'This link has expired. Ask for a new one in the app.' : body.msg || body.message || 'That didn’t work. Try again.'
+    } catch {}
+    $('error').textContent = problem
+    $('error').hidden = false
+    $('password').setAttribute('aria-invalid', 'true')
+    button.disabled = false
+  })
+</script>
+</body>
+</html>

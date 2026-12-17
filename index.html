@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron V4 – motion graphics library for After Effects and Premiere</title>
+<meta name="description" content="Keep your motion graphics scripts in one library and place them in After Effects or Premiere at the playhead. For Mac and Windows.">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="28" height="28"> Electron V4</a>
+    <div class="bar-links">
+      <a class="nav-item" href="#what">What it does</a>
+      <a class="nav-item" href="#install">Install it</a>
+      <a class="nav-item" href="#setup">Set it up</a>
+      <a class="button" href="#download">Download</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1 class="display"><span class="line"><span>Motion graphics,</span></span> <span class="line"><span>placed at your playhead</span></span></h1>
+    <p class="hero-lede" data-rise>Electron V4 keeps your motion graphics scripts in one library. Pick one and it’s built in the After Effects comp you have open, or sent to your Premiere timeline.</p>
+    <div class="hero-actions" id="download" data-rise>
+      <a class="button" data-os="mac" href="https://github.com/AstinTabora/electron-v4/releases/latest/download/Electron-V4-Mac.dmg">Download for Mac <span aria-hidden="true">→</span></a>
+      <a class="arrow-link" data-os="win" href="https://github.com/AstinTabora/electron-v4/releases/latest/download/Electron-V4-Windows.exe">Download for Windows <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="hero-facts" data-rise>
+      <li>Version 4.1.0, test release</li>
+      <li>Mac: macOS 13 or later, Apple silicon and Intel</li>
+      <li>Windows: 10 or 11, 64-bit</li>
+      <li>Needs After Effects</li>
+    </ul>
+    <div class="hero-stage">
+      <div class="shot"><img src="app.png" width="1143" height="551" alt="Part of the Electron V4 library: a grid of motion graphics with their size, length and version."></div>
+      <p class="small soft">The library, with sample graphics.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="what">
+    <div class="title-block"><h2 class="title">What it does</h2></div>
+    <div class="trio">
+      <div class="box"><h3 class="box-title">Files every script</h3><p class="soft">Save a <code>.jsx</code> to Downloads and it lands in the project you’re working on, with its versions stacked.</p></div>
+      <div class="box"><h3 class="box-title">Places and updates</h3><p class="soft">Add a graphic to the active comp from anywhere with a shortcut. When a new version arrives, swap every older one in one step.</p></div>
+      <div class="box"><h3 class="box-title">Reaches Premiere</h3><p class="soft">Send a graphic as transparent video or an editable template, and turn Frame.io comments into a checklist and markers.</p></div>
+    </div>
+  </section>
+
+  <div class="panel" id="install">
+    <section class="wrap">
+      <div class="title-block">
+        <h2 class="title">Install it</h2>
+        <p class="subtitle">This is a test release that isn’t signed yet, so your computer warns you the first time you open it. Only continue if you got this page from someone you trust.</p>
+      </div>
+      <div class="duo">
+        <div class="box">
+          <h3 class="box-title">Mac</h3>
+          <ol class="dot-steps numbered">
+            <li>Open the downloaded file and drag <b>Electron V4</b> onto <b>Applications</b>.</li>
+            <li>Open it from Applications. When macOS says it can’t check the app, click <b>Done</b>.</li>
+            <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down to Security and click <b>Open Anyway</b>. The button stays there for about an hour after you tried.</li>
+            <li>The first time you import, allow Electron V4 to control After Effects.</li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3 class="box-title">Windows</h3>
+          <ol class="dot-steps numbered">
+            <li>Open the downloaded file.</li>
+            <li>If Windows shows “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>It installs for your user and opens by itself. Closing the window keeps it in the tray, next to the clock.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section wrap split" id="setup">
+    <h2 class="title">Set it up</h2>
+    <div class="box">
+      <ol class="dot-steps wide">
+        <li><h3 class="statement">Sign in</h3><p class="soft">Create an account in the app with your email. Your library and projects stay on your computer.</p></li>
+        <li><h3 class="statement">Connect After Effects</h3><p class="soft">In After Effects settings, under Scripting &amp; Expressions, turn on <b>Allow Scripts to Write Files and Access Network</b>. Then click <b>Run checks</b> in the app.</p></li>
+        <li><h3 class="statement">Add Premiere, if you use it</h3><p class="soft">In the app, go to Settings → Premiere, click <b>Install panel</b>, then pair it with the 6-digit code. Needs Premiere 25.6 or later.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="tiles">
+    <div class="tile tile-word">Electron V4</div>
+    <a class="tile tile-go" id="go" href="https://github.com/AstinTabora/electron-v4/releases/latest/download/Electron-V4-Mac.dmg"><span>Download for Mac</span>
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M16 48 48 16M20 16h28v28"/></svg></a>
+  </div>
+  <p class="small soft">Electron V4 isn’t made or endorsed by Adobe or Frame.io.</p>
+</footer>
+<script>
+  // The button is the visitor's own system (Mac when unknown); the other one is the arrow link.
+  if (/Windows/.test(navigator.userAgent)) {
+    const mac = document.querySelector('[data-os=mac]'), win = document.querySelector('[data-os=win]')
+    mac.className = 'arrow-link'
+    win.className = 'button'
+    win.after(mac)
+    const go = document.getElementById('go')
+    go.href = win.href
+    go.firstElementChild.textContent = 'Download for Windows'
+  }
+</script>
+</body>
+</html>
